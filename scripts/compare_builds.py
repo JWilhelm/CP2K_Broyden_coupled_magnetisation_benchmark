@@ -1,4 +1,4 @@
-# Compares the outputs of the two binaries case by case: converged or not, SCF steps, total energy, integrated absolute spin density.
+# Compares the outputs of the two binaries for every test case: converged or not, SCF steps, total energy, integrated absolute spin density.
 # Usage: python3 scripts/compare_builds.py . > results_table.txt
 import os, re, sys, statistics
 R = sys.argv[1]
