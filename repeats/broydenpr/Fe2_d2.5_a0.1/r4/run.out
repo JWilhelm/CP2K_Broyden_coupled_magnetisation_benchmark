@@ -1,0 +1,692 @@
+ DBCSR| CPU Multiplication driver                                           XSMM (U)
+ DBCSR| Multrec recursion limit                                              512 (U)
+ DBCSR| Multiplication stack size                                           1000 (D)
+ DBCSR| Maximum elements for images                                    UNLIMITED (U)
+ DBCSR| Multiplicative factor virtual images                                   1 (U)
+ DBCSR| Use multiplication densification                                       T (D)
+ DBCSR| Multiplication size stacks                                             3 (U)
+ DBCSR| Use memory pool for CPU allocation                                     F (U)
+ DBCSR| Number of 3D layers                                               SINGLE (U)
+ DBCSR| Use MPI memory allocation                                              F (U)
+ DBCSR| Use RMA algorithm                                                      F (U)
+ DBCSR| Use Communication thread                                               T (U)
+ DBCSR| Communication thread load                                             83 (D)
+ DBCSR| MPI: My process id                                                     0
+ DBCSR| MPI: Number of processes                                               8
+ DBCSR| OMP: Current number of threads                                         2
+ DBCSR| OMP: Max number of threads                                             2
+ DBCSR| Split modifier for TAS multiplication algorithm                  1.0E+00 (U)
+
+
+  **** **** ******  **  PROGRAM STARTED AT               2026-12-03 00:57:36.652
+ ***** ** ***  *** **   PROGRAM STARTED ON                             n2lcn0122
+ **    ****   ******    PROGRAM STARTED BY                              eprop2d1
+ ***** **    ** ** **   PROGRAM PROCESS ID                               1497036
+  **** **  *******  **  PROGRAM STARTED IN /scratch/hpc-prf-metdyn/eprop2d1_Jan/
+                                           54_Claude/cp2k_magnetic_scf/0280_piec
+                                           e5_benchmark/rep/p5nr/Fe2_d2.5_a0.1/r
+                                           4
+
+ CP2K| version string:                 CP2K version 2026.2 (Development Version)
+ CP2K| source code revision number:                                   0fa5e2d5b4
+ CP2K| cp2kflags: omp libint fftw3 libxc libxc_gpu parallel scalapack spglib ope
+ CP2K|            nblas libvori libbqb libwignernj
+ CP2K| is freely available from                            https://www.cp2k.org/
+ CP2K| Program compiled at                                   2026-12-03 00:05:53
+ CP2K| Program compiled on                                             n2lcn0133
+ CP2K| Program compiled with                                  GCC version 14.3.0
+ CP2K| Program compiled for                                               x86_64
+ CP2K| Program compiled in    /scratch/hpc-prf-metdyn/eprop2d1_Jan/54_Claude/cp2
+ CP2K|                        k_magnetic_scf/0000_build_occrank/build_p5nr
+ CP2K| Program executable     /scratch/hpc-prf-metdyn/eprop2d1_Jan/54_Claude/cp2
+ CP2K|                        k_magnetic_scf/0000_build_occrank/runtime_p5nr/cp2
+ CP2K|                        k.psmp
+ CP2K| Data directory path    /scratch/hpc-prf-metdyn/eprop2d1_Jan/54_Claude/cp2
+ CP2K|                        k_magnetic_scf/0000_build_occrank/source_p5/data
+ CP2K| Input file name                                                   run.inp
+
+ GLOBAL| Force Environment number                                              1
+ GLOBAL| Basis set file name                                        BASIS_MOLOPT
+ GLOBAL| Potential file name                                      GTH_POTENTIALS
+ GLOBAL| MM Potential file name                                     MM_POTENTIAL
+ GLOBAL| Coordinate file name                                      __STD_INPUT__
+ GLOBAL| Method name                                                        CP2K
+ GLOBAL| Project name                                              Fe2_d2.5_a0.1
+ GLOBAL| Run type                                                         ENERGY
+ GLOBAL| FFT library                                                     DEFAULT
+ GLOBAL| Diagonalization library                                       ScaLAPACK
+ GLOBAL| Cholesky decomposition library                                ScaLAPACK
+ GLOBAL| DGEMM library                                                      BLAS
+ GLOBAL| Direct generalized diagonalization requested                          F
+ GLOBAL| Orthonormality check for eigenvectors                          DISABLED
+ GLOBAL| Matrix multiplication library                                 ScaLAPACK
+ GLOBAL| All-to-all communication in single precision                          F
+ GLOBAL| Grid backend                                                       AUTO
+ GLOBAL| Global print level                                                  LOW
+ GLOBAL| MPI I/O enabled                                                       T
+ GLOBAL| Total number of message passing processes                             8
+ GLOBAL| Number of distributed systems (nodes)                                 1
+ GLOBAL| Number of threads for this process                                    2
+ GLOBAL| This output is from process                                           0
+ GLOBAL| OpenMP stack size per thread (OMP_STACKSIZE)                       256M
+ GLOBAL| CPU model name                          AMD EPYC 7763 64-Core Processor
+
+ MEMORY| system memory details [Kb]
+ MEMORY|                        rank 0           min           max       average
+ MEMORY| MemTotal           1056620524    1056620524    1056620524    1056620524
+ MEMORY| MemFree            1025222244    1025222244    1025224260    1025223819
+ MEMORY| Buffers                179368        179368        179368        179368
+ MEMORY| Cached                9843592       9843592       9843592       9843592
+ MEMORY| Slab                  2052544       2052544       2052544       2052544
+ MEMORY| SReclaimable           382712        382712        382712        382712
+ MEMORY| MemLikelyFree      1023943752    1023943752    1023945768    1023945264
+
+ GLOBAL| FFT backend in use                                                 FFTW
+ GLOBAL| FFTW guru interface                                                   T
+
+ GENERATE|  Preliminary Number of Bonds generated:                             0
+ GENERATE|  Achieved consistency in connectivity generation.
+
+ *******************************************************************************
+ *******************************************************************************
+ **                                                                           **
+ **     #####                         ##              ##                      **
+ **    ##   ##            ##          ##              ##                      **
+ **   ##     ##                       ##            ######                    **
+ **   ##     ##  ##   ##  ##   #####  ##  ##   ####   ##    #####    #####    **
+ **   ##     ##  ##   ##  ##  ##      ## ##   ##      ##   ##   ##  ##   ##   **
+ **   ##  ## ##  ##   ##  ##  ##      ####     ###    ##   ######   ######    **
+ **    ##  ###   ##   ##  ##  ##      ## ##      ##   ##   ##       ##        **
+ **     #######   #####   ##   #####  ##  ##  ####    ##    #####   ##        **
+ **           ##                                                    ##        **
+ **                                                                           **
+ **                                                ... make the atoms dance   **
+ **                                                                           **
+ **            Copyright (C) by CP2K developers group (2000-2026)             **
+ **                      J. Chem. Phys. 152, 194103 (2020)                    **
+ **                                                                           **
+ *******************************************************************************
+
+
+ TOTAL NUMBERS AND MAXIMUM NUMBERS
+
+  Total number of            - Atomic kinds:                                   1
+                             - Atoms:                                          2
+                             - Shell sets:                                     2
+                             - Shells:                                        16
+                             - Primitive Cartesian functions:                 12
+                             - Cartesian basis functions:                     62
+                             - Spherical basis functions:                     52
+
+  Maximum angular momentum of- Orbital basis functions:                        3
+                             - Local part of the GTH pseudopotential:          2
+                             - Non-local part of the GTH pseudopotential:      3
+
+
+ SCF PARAMETERS         Density guess:                                    ATOMIC
+                        --------------------------------------------------------
+                        max_scf:                                             200
+                        max_scf_history:                                       0
+                        max_diis:                                              4
+                        --------------------------------------------------------
+                        eps_scf:                                        1.00E-06
+                        eps_scf_history:                                0.00E+00
+                        eps_diis:                                       1.00E-01
+                        eps_eigval:                                     1.00E-05
+                        --------------------------------------------------------
+                        level_shift [a.u.]:                             0.000000
+                        SCF update method:                                MIXING
+                        added MOs                                        10   10
+                        --------------------------------------------------------
+                        Mixing method:                            BROYDEN_MIXING
+                                                charge density mixing in g-space
+                        --------------------------------------------------------
+                        Smear method:                                FERMI_DIRAC
+                        Electronic temperature [K]:                       1000.0
+                        Electronic temperature [a.u.]:                  3.17E-03
+                        Accuracy threshold:                             1.00E-10
+                        --------------------------------------------------------
+                        No outer SCF
+
+ Extrapolation method: initial_guess
+
+ Spin 1
+
+ Number of electrons:                                                         19
+ Number of occupied orbitals:                                                 19
+ Number of molecular orbitals:                                                29
+
+ Spin 2
+
+ Number of electrons:                                                         13
+ Number of occupied orbitals:                                                 13
+ Number of molecular orbitals:                                                23
+
+ Number of orbital functions:                                                 52
+ Number of independent orbital functions:                                     52
+
+
+ SCF WAVEFUNCTION OPTIMIZATION
+
+  Step     Update method      Time    Convergence         Total energy    Change
+  ------------------------------------------------------------------------------
+     1 NoMix/Diag. 0.10E+00    0.1     0.88669044      -246.7224883361 -2.47E+02
+     2 Broy./Diag. 0.10E+00    0.1     0.21706109      -237.8334550928  8.89E+00
+     3 Broy./Diag. 0.10E+00    0.1     0.07910937      -242.3993222799 -4.57E+00
+     4 Broy./Diag. 0.10E+00    0.1     0.52869432      -245.0838960674 -2.68E+00
+     5 Broy./Diag. 0.10E+00    0.1     0.10040973      -249.5717497329 -4.49E+00
+     6 Broy./Diag. 0.10E+00    0.1     0.01707469      -249.6118412977 -4.01E-02
+     7 Broy./Diag. 0.10E+00    0.1     0.18434196      -249.1757218409  4.36E-01
+     8 Broy./Diag. 0.10E+00    0.1     0.36643151      -248.3846117627  7.91E-01
+     9 Broy./Diag. 0.10E+00    0.1     0.17293247      -245.9100656574  2.47E+00
+    10 Broy./Diag. 0.10E+00    0.1     0.13732194      -246.9655087128 -1.06E+00
+    11 Broy./Diag. 0.10E+00    0.1     0.08442748      -246.4593596605  5.06E-01
+    12 Broy./Diag. 0.10E+00    0.1     0.01868242      -246.7924228310 -3.33E-01
+    13 Broy./Diag. 0.10E+00    0.1     0.02010284      -246.8239120566 -3.15E-02
+    14 Broy./Diag. 0.10E+00    0.1     0.08120870      -246.7456542391  7.83E-02
+    15 Broy./Diag. 0.10E+00    0.1     0.03764373      -246.5900563395  1.56E-01
+    16 Broy./Diag. 0.10E+00    0.1     0.00953853      -246.6164522233 -2.64E-02
+    17 Broy./Diag. 0.10E+00    0.1     0.02473058      -246.6155730128  8.79E-04
+    18 Broy./Diag. 0.10E+00    0.1     0.04103609      -246.6538985296 -3.83E-02
+    19 Broy./Diag. 0.10E+00    0.1     0.05308526      -246.7669875019 -1.13E-01
+    20 Broy./Diag. 0.10E+00    0.1     0.01489022      -246.8763778587 -1.09E-01
+    21 Broy./Diag. 0.10E+00    0.1     0.02264000      -246.9878429481 -1.11E-01
+    22 Broy./Diag. 0.10E+00    0.1     0.00563076      -246.9148851835  7.30E-02
+    23 Broy./Diag. 0.10E+00    0.1     0.00368065      -246.8113633797  1.04E-01
+    24 Broy./Diag. 0.10E+00    0.1     0.00670400      -246.8150459981 -3.68E-03
+    25 Broy./Diag. 0.10E+00    0.1     0.00297634      -246.8501755216 -3.51E-02
+    26 Broy./Diag. 0.10E+00    0.1     0.00168558      -246.8546454012 -4.47E-03
+    27 Broy./Diag. 0.10E+00    0.1     0.00444290      -246.8434004745  1.12E-02
+    28 Broy./Diag. 0.10E+00    0.1     0.00208947      -246.8442231599 -8.23E-04
+    29 Broy./Diag. 0.10E+00    0.1     0.00237858      -246.8331073327  1.11E-02
+    30 Broy./Diag. 0.10E+00    0.1     0.00301460      -246.8314943981  1.61E-03
+    31 Broy./Diag. 0.10E+00    0.1     0.00090313      -246.8459816140 -1.45E-02
+    32 Broy./Diag. 0.10E+00    0.1     0.00074545      -246.8470804086 -1.10E-03
+    33 Broy./Diag. 0.10E+00    0.1     0.00029093      -246.8452555497  1.82E-03
+    34 Broy./Diag. 0.10E+00    0.1     0.00040954      -246.8445032184  7.52E-04
+    35 Broy./Diag. 0.10E+00    0.1     0.00108519      -246.8453109221 -8.08E-04
+    36 Broy./Diag. 0.10E+00    0.1     0.00040542      -246.8454936243 -1.83E-04
+    37 Broy./Diag. 0.10E+00    0.1     0.00007860      -246.8425921494  2.90E-03
+    38 Broy./Diag. 0.10E+00    0.1     0.00025526      -246.8414694389  1.12E-03
+    39 Broy./Diag. 0.10E+00    0.1     0.00088276      -246.8393910157  2.08E-03
+    40 Broy./Diag. 0.10E+00    0.1     0.00020794      -246.8400302864 -6.39E-04
+    41 Broy./Diag. 0.10E+00    0.1     0.00033793      -246.8414692349 -1.44E-03
+    42 Broy./Diag. 0.10E+00    0.1     0.00048944      -246.8417246203 -2.55E-04
+    43 Broy./Diag. 0.10E+00    0.1     0.00023181      -246.8433129255 -1.59E-03
+    44 Broy./Diag. 0.10E+00    0.1     0.00135455      -246.8430435979  2.69E-04
+    45 Broy./Diag. 0.10E+00    0.1     0.00047474      -246.8448442256 -1.80E-03
+    46 Broy./Diag. 0.10E+00    0.1     0.00046201      -246.8420641670  2.78E-03
+    47 Broy./Diag. 0.10E+00    0.1     0.00115708      -246.8414604757  6.04E-04
+    48 Broy./Diag. 0.10E+00    0.1     0.00093897      -246.8417982817 -3.38E-04
+    49 Broy./Diag. 0.10E+00    0.1     0.00061752      -246.8415098295  2.88E-04
+    50 Broy./Diag. 0.10E+00    0.1     0.00052129      -246.8422012654 -6.91E-04
+    51 Broy./Diag. 0.10E+00    0.1     0.00081962      -246.8402378434  1.96E-03
+    52 Broy./Diag. 0.10E+00    0.1     0.00107429      -246.8395209254  7.17E-04
+    53 Broy./Diag. 0.10E+00    0.1     0.00001697      -246.8404846779 -9.64E-04
+    54 Broy./Diag. 0.10E+00    0.1     0.00050808      -246.8405069470 -2.23E-05
+    55 Broy./Diag. 0.10E+00    0.1     0.00045443      -246.8403285212  1.78E-04
+    56 Broy./Diag. 0.10E+00    0.1     0.00060503      -246.8419699584 -1.64E-03
+    57 Broy./Diag. 0.10E+00    0.1     0.00678714      -246.8414887921  4.81E-04
+    58 Broy./Diag. 0.10E+00    0.1     0.00159789      -246.8428311601 -1.34E-03
+    59 Broy./Diag. 0.10E+00    0.1     0.00444392      -246.8417065382  1.12E-03
+    60 Broy./Diag. 0.10E+00    0.1     0.00141470      -246.8410599938  6.47E-04
+    61 Broy./Diag. 0.10E+00    0.1     0.00186776      -246.8410790916 -1.91E-05
+    62 Broy./Diag. 0.10E+00    0.1     0.00125272      -246.8412724196 -1.93E-04
+    63 Broy./Diag. 0.10E+00    0.1     0.00385545      -246.8415528812 -2.80E-04
+    64 Broy./Diag. 0.10E+00    0.1     0.00220907      -246.8421094232 -5.57E-04
+    65 Broy./Diag. 0.10E+00    0.1     0.00117748      -246.8412467030  8.63E-04
+    66 Broy./Diag. 0.10E+00    0.1     0.00018971      -246.8410240979  2.23E-04
+    67 Broy./Diag. 0.10E+00    0.1     0.00309311      -246.8404821835  5.42E-04
+    68 Broy./Diag. 0.10E+00    0.1     0.00140879      -246.8410295975 -5.47E-04
+    69 Broy./Diag. 0.10E+00    0.1     0.00345805      -246.8417100462 -6.80E-04
+    70 Broy./Diag. 0.10E+00    0.1     0.00255690      -246.8415229731  1.87E-04
+    71 Broy./Diag. 0.10E+00    0.1     0.00317543      -246.8416794325 -1.56E-04
+    72 Broy./Diag. 0.10E+00    0.1     0.00080167      -246.8412311897  4.48E-04
+    73 Broy./Diag. 0.10E+00    0.1     0.00058572      -246.8409564939  2.75E-04
+    74 Broy./Diag. 0.10E+00    0.1     0.00110680      -246.8412563891 -3.00E-04
+    75 Broy./Diag. 0.10E+00    0.1     0.00034692      -246.8410717794  1.85E-04
+    76 Broy./Diag. 0.10E+00    0.1     0.00038118      -246.8413328152 -2.61E-04
+    77 Broy./Diag. 0.10E+00    0.1     0.00042420      -246.8410622490  2.71E-04
+    78 Broy./Diag. 0.10E+00    0.1     0.00016466      -246.8410336873  2.86E-05
+    79 Broy./Diag. 0.10E+00    0.1     0.00110116      -246.8408177890  2.16E-04
+    80 Broy./Diag. 0.10E+00    0.1     0.00149028      -246.8405979647  2.20E-04
+    81 Broy./Diag. 0.10E+00    0.1     0.00024324      -246.8405644387  3.35E-05
+    82 Broy./Diag. 0.10E+00    0.1     0.00031700      -246.8409923100 -4.28E-04
+    83 Broy./Diag. 0.10E+00    0.1     0.00073025      -246.8409427280  4.96E-05
+    84 Broy./Diag. 0.10E+00    0.1     0.00102349      -246.8409708594 -2.81E-05
+    85 Broy./Diag. 0.10E+00    0.1     0.00008954      -246.8408579196  1.13E-04
+    86 Broy./Diag. 0.10E+00    0.1     0.00046143      -246.8410268167 -1.69E-04
+    87 Broy./Diag. 0.10E+00    0.1     0.00101964      -246.8411553658 -1.29E-04
+    88 Broy./Diag. 0.10E+00    0.1     0.00310418      -246.8407378145  4.18E-04
+    89 Broy./Diag. 0.10E+00    0.1     0.00433703      -246.8419955740 -1.26E-03
+    90 Broy./Diag. 0.10E+00    0.1     0.00050767      -246.8414065036  5.89E-04
+    91 Broy./Diag. 0.10E+00    0.1     0.00060146      -246.8413307191  7.58E-05
+    92 Broy./Diag. 0.10E+00    0.1     0.00706910      -246.8417927714 -4.62E-04
+    93 Broy./Diag. 0.10E+00    0.1     0.00069879      -246.8425751177 -7.82E-04
+    94 Broy./Diag. 0.10E+00    0.1     0.00834049      -246.8422967910  2.78E-04
+    95 Broy./Diag. 0.10E+00    0.1     0.00352344      -246.8406606095  1.64E-03
+    96 Broy./Diag. 0.10E+00    0.1     0.00130464      -246.8417145842 -1.05E-03
+    97 Broy./Diag. 0.10E+00    0.1     0.00060173      -246.8413029739  4.12E-04
+    98 Broy./Diag. 0.10E+00    0.1     0.00097815      -246.8414220626 -1.19E-04
+    99 Broy./Diag. 0.10E+00    0.1     0.00646857      -246.8412379817  1.84E-04
+   100 Broy./Diag. 0.10E+00    0.1     0.00417968      -246.8419115811 -6.74E-04
+   101 Broy./Diag. 0.10E+00    0.1     0.00223708      -246.8412429786  6.69E-04
+   102 Broy./Diag. 0.10E+00    0.1     0.00016257      -246.8411678683  7.51E-05
+   103 Broy./Diag. 0.10E+00    0.1     0.00009196      -246.8412847791 -1.17E-04
+   104 Broy./Diag. 0.10E+00    0.1     0.00042356      -246.8413885767 -1.04E-04
+   105 Broy./Diag. 0.10E+00    0.1     0.00062653      -246.8412791166  1.09E-04
+   106 Broy./Diag. 0.10E+00    0.1     0.00208265      -246.8411285798  1.51E-04
+   107 Broy./Diag. 0.10E+00    0.1     0.00015453      -246.8414525035 -3.24E-04
+   108 Broy./Diag. 0.10E+00    0.1     0.00219024      -246.8412888240  1.64E-04
+   109 Broy./Diag. 0.10E+00    0.1     0.00097886      -246.8411337997  1.55E-04
+   110 Broy./Diag. 0.10E+00    0.1     0.00093135      -246.8412974214 -1.64E-04
+   111 Broy./Diag. 0.10E+00    0.1     0.00198580      -246.8411363596  1.61E-04
+   112 Broy./Diag. 0.10E+00    0.1     0.00207934      -246.8413646969 -2.28E-04
+   113 Broy./Diag. 0.10E+00    0.1     0.00403786      -246.8416955224 -3.31E-04
+   114 Broy./Diag. 0.10E+00    0.1     0.00078402      -246.8409892409  7.06E-04
+   115 Broy./Diag. 0.10E+00    0.1     0.00040633      -246.8408948209  9.44E-05
+   116 Broy./Diag. 0.10E+00    0.1     0.00008195      -246.8412369464 -3.42E-04
+   117 Broy./Diag. 0.10E+00    0.1     0.00168403      -246.8412139927  2.30E-05
+   118 Broy./Diag. 0.10E+00    0.1     0.00499687      -246.8410264145  1.88E-04
+   119 Broy./Diag. 0.10E+00    0.1     0.00507609      -246.8416929760 -6.67E-04
+   120 Broy./Diag. 0.10E+00    0.1     0.00063835      -246.8409860034  7.07E-04
+   121 Broy./Diag. 0.10E+00    0.1     0.00101518      -246.8410103856 -2.44E-05
+   122 Broy./Diag. 0.10E+00    0.1     0.00104684      -246.8413957409 -3.85E-04
+   123 Broy./Diag. 0.10E+00    0.1     0.00177408      -246.8411922810  2.03E-04
+   124 Broy./Diag. 0.10E+00    0.1     0.00415237      -246.8411778023  1.45E-05
+   125 Broy./Diag. 0.10E+00    0.1     0.00087395      -246.8418114396 -6.34E-04
+   126 Broy./Diag. 0.10E+00    0.1     0.00029080      -246.8417974685  1.40E-05
+   127 Broy./Diag. 0.10E+00    0.1     0.00635514      -246.8413476927  4.50E-04
+   128 Broy./Diag. 0.10E+00    0.1     0.00030190      -246.8415391774 -1.91E-04
+   129 Broy./Diag. 0.10E+00    0.1     0.00201132      -246.8416051732 -6.60E-05
+   130 Broy./Diag. 0.10E+00    0.1     0.00193519      -246.8408056982  7.99E-04
+   131 Broy./Diag. 0.10E+00    0.1     0.00197202      -246.8410549498 -2.49E-04
+   132 Broy./Diag. 0.10E+00    0.1     0.00235242      -246.8413955679 -3.41E-04
+   133 Broy./Diag. 0.10E+00    0.1     0.00117487      -246.8409605231  4.35E-04
+   134 Broy./Diag. 0.10E+00    0.1     0.00207506      -246.8408265045  1.34E-04
+   135 Broy./Diag. 0.10E+00    0.1     0.00208034      -246.8411827228 -3.56E-04
+   136 Broy./Diag. 0.10E+00    0.1     0.00149189      -246.8411428420  3.99E-05
+   137 Broy./Diag. 0.10E+00    0.1     0.00108791      -246.8414501244 -3.07E-04
+   138 Broy./Diag. 0.10E+00    0.1     0.00226654      -246.8414813260 -3.12E-05
+   139 Broy./Diag. 0.10E+00    0.1     0.00118334      -246.8407732838  7.08E-04
+   140 Broy./Diag. 0.10E+00    0.1     0.00115949      -246.8406054747  1.68E-04
+   141 Broy./Diag. 0.10E+00    0.1     0.00678645      -246.8409145054 -3.09E-04
+   142 Broy./Diag. 0.10E+00    0.1     0.00562894      -246.8414438464 -5.29E-04
+   143 Broy./Diag. 0.10E+00    0.1     0.00078501      -246.8407271223  7.17E-04
+   144 Broy./Diag. 0.10E+00    0.1     0.00231289      -246.8407780197 -5.09E-05
+   145 Broy./Diag. 0.10E+00    0.1     0.00366170      -246.8409930835 -2.15E-04
+   146 Broy./Diag. 0.10E+00    0.1     0.00079469      -246.8410908709 -9.78E-05
+   147 Broy./Diag. 0.10E+00    0.1     0.00059843      -246.8409097905  1.81E-04
+   148 Broy./Diag. 0.10E+00    0.1     0.00335503      -246.8409147141 -4.92E-06
+   149 Broy./Diag. 0.10E+00    0.1     0.00025194      -246.8409288902 -1.42E-05
+   150 Broy./Diag. 0.10E+00    0.1     0.00015080      -246.8409550589 -2.62E-05
+   151 Broy./Diag. 0.10E+00    0.1     0.00347078      -246.8406930116  2.62E-04
+   152 Broy./Diag. 0.10E+00    0.1     0.00223949      -246.8407825289 -8.95E-05
+   153 Broy./Diag. 0.10E+00    0.1     0.00144521      -246.8405031227  2.79E-04
+   154 Broy./Diag. 0.10E+00    0.1     0.00045647      -246.8410992512 -5.96E-04
+   155 Broy./Diag. 0.10E+00    0.1     0.00057455      -246.8412034629 -1.04E-04
+   156 Broy./Diag. 0.10E+00    0.1     0.00020180      -246.8413216669 -1.18E-04
+   157 Broy./Diag. 0.10E+00    0.1     0.00927099      -246.8414643518 -1.43E-04
+   158 Broy./Diag. 0.10E+00    0.1     0.02211841      -246.8413210814  1.43E-04
+   159 Broy./Diag. 0.10E+00    0.1     0.00522632      -246.8396462755  1.67E-03
+   160 Broy./Diag. 0.10E+00    0.1     0.00064900      -246.8405635500 -9.17E-04
+   161 Broy./Diag. 0.10E+00    0.1     0.01296411      -246.8405202545  4.33E-05
+   162 Broy./Diag. 0.10E+00    0.1     0.00046262      -246.8397708682  7.49E-04
+   163 Broy./Diag. 0.10E+00    0.1     0.01364814      -246.8397748734 -4.01E-06
+   164 Broy./Diag. 0.10E+00    0.1     0.00778011      -246.8407809104 -1.01E-03
+   165 Broy./Diag. 0.10E+00    0.1     0.00764122      -246.8414997592 -7.19E-04
+   166 Broy./Diag. 0.10E+00    0.1     0.00102369      -246.8408294270  6.70E-04
+   167 Broy./Diag. 0.10E+00    0.1     0.00090813      -246.8410043218 -1.75E-04
+   168 Broy./Diag. 0.10E+00    0.1     0.00870405      -246.8410233807 -1.91E-05
+   169 Broy./Diag. 0.10E+00    0.1     0.00093269      -246.8398386342  1.18E-03
+   170 Broy./Diag. 0.10E+00    0.1     0.00337036      -246.8399818897 -1.43E-04
+   171 Broy./Diag. 0.10E+00    0.1     0.00380690      -246.8406463814 -6.64E-04
+   172 Broy./Diag. 0.10E+00    0.1     0.00094072      -246.8401283161  5.18E-04
+   173 Broy./Diag. 0.10E+00    0.1     0.00433372      -246.8403639530 -2.36E-04
+   174 Broy./Diag. 0.10E+00    0.1     0.00060633      -246.8398299786  5.34E-04
+   175 Broy./Diag. 0.10E+00    0.1     0.00121667      -246.8398232716  6.71E-06
+   176 Broy./Diag. 0.10E+00    0.1     0.00282150      -246.8399860141 -1.63E-04
+   177 Broy./Diag. 0.10E+00    0.1     0.00101091      -246.8398251415  1.61E-04
+   178 Broy./Diag. 0.10E+00    0.1     0.00107486      -246.8400086492 -1.84E-04
+   179 Broy./Diag. 0.10E+00    0.1     0.00103428      -246.8402373768 -2.29E-04
+   180 Broy./Diag. 0.10E+00    0.1     0.00075611      -246.8400527352  1.85E-04
+   181 Broy./Diag. 0.10E+00    0.1     0.00097409      -246.8402252855 -1.73E-04
+   182 Broy./Diag. 0.10E+00    0.1     0.00061319      -246.8400099359  2.15E-04
+   183 Broy./Diag. 0.10E+00    0.1     0.00007944      -246.8401622058 -1.52E-04
+   184 Broy./Diag. 0.10E+00    0.1     0.00000960      -246.8401464848  1.57E-05
+   185 Broy./Diag. 0.10E+00    0.1     0.00000978      -246.8401411155  5.37E-06
+   186 Broy./Diag. 0.10E+00    0.1     0.00000810      -246.8401245741  1.65E-05
+   187 Broy./Diag. 0.10E+00    0.1     0.00000478      -246.8401340697 -9.50E-06
+   188 Broy./Diag. 0.10E+00    0.1     0.00000302      -246.8401452135 -1.11E-05
+   189 Broy./Diag. 0.10E+00    0.1     0.00000286      -246.8401411465  4.07E-06
+   190 Broy./Diag. 0.10E+00    0.1     0.00000591      -246.8401310986  1.00E-05
+   191 Broy./Diag. 0.10E+00    0.1     0.00000120      -246.8401249548  6.14E-06
+   192 Broy./Diag. 0.10E+00    0.1     0.00000060      -246.8401269647 -2.01E-06
+
+  *** SCF run converged in   192 steps ***
+
+
+  Electronic density on regular grids:        -32.0000443240       -0.0000443240
+  Core density on regular grids:               31.9999999992       -0.0000000008
+  Total charge density on r-space grids:       -0.0000443248
+  Total charge density g-space grids:          -0.0000443248
+
+  Overlap energy of the core charge distribution:               0.00000000000000
+  Self energy of the core charge distribution:               -401.20148163396010
+  Core Hamiltonian energy:                                    112.39811728956323
+  Hartree energy:                                              68.36361338154128
+  Exchange-correlation energy:                                -26.39639417296110
+  Electronic entropic energy:                                  -0.00398182996583
+  Fermi energy:                                                -0.07493090880283
+
+  Total energy:                                              -246.84012696469370
+  Total energy (extrapolated to T->0):                       -246.83813604971078
+
+  Integrated spin density:                                          7.9114569883
+  Integrated absolute spin density:                                 8.0710059967
+  Ideal and single determinant S**2 :                   19.603432      19.661838
+
+ !-----------------------------------------------------------------------------!
+                     Mulliken Population Analysis
+
+ #  Atom  Element  Kind  Atomic population (alpha,beta) Net charge  Spin moment
+       1     Fe       1         9.981051     6.019301    -0.000352     3.961750
+       2     Fe       1         9.974668     6.024980     0.000352     3.949688
+ # Total charge and spin       19.955719    12.044281    -0.000000     7.911438
+
+ !-----------------------------------------------------------------------------!
+
+ ENERGY| Total FORCE_EVAL ( QS ) energy [hartree]           -246.840126964693695
+
+ -------------------------------------------------------------------------------
+ -                                                                             -
+ -                                DBCSR STATISTICS                             -
+ -                                                                             -
+ -------------------------------------------------------------------------------
+ COUNTER                                    TOTAL       BLAS       SMM       ACC
+ flops    26 x    23 x    26               124384       0.0%    100.0%      0.0%     
+ flops    26 x    26 x    23             17911296       0.0%    100.0%      0.0%     
+ flops    26 x    26 x    29             22583808       0.0%    100.0%      0.0%     
+ flops inhomo. stacks                           0       0.0%      0.0%      0.0%
+ flops total                        40.619488E+06       0.0%    100.0%      0.0%
+ flops max/rank                     26.996736E+06       0.0%    100.0%      0.0%
+ matmuls inhomo. stacks                         0       0.0%      0.0%      0.0%
+ matmuls total                               1156       0.0%    100.0%      0.0%
+ number of processed stacks                   770       0.0%    100.0%      0.0%
+ average stack size                                     0.0       1.5       0.0
+ marketing flops                    41.647008E+06
+ -------------------------------------------------------------------------------
+ # multiplications                            385
+ max memory usage/rank              15.084438E+09
+ # max total images/rank                        2
+ # max 3D layers                                1
+ # MPI messages exchanged                   15400
+ MPI messages size (bytes):
+  total size                        16.687840E+06
+  min size                           0.000000E+00
+  max size                          12.064000E+03
+  average size                       1.083626E+03
+ MPI breakdown and total messages size (bytes):
+             size <=      128               13472                        0
+       128 < size <=     8192                 770                  4162912
+      8192 < size <=    32768                1158                 12524928
+     32768 < size <=   131072                   0                        0
+    131072 < size <=  4194304                   0                        0
+   4194304 < size <= 16777216                   0                        0
+  16777216 < size                               0                        0
+ -------------------------------------------------------------------------------
+
+ *** WARNING in dbcsr_mm.F:301 :: Using a non-square number of MPI ranks ***
+ *** might lead to poor performance. Used ranks: 8 Suggested: 9 16       ***
+
+ -------------------------------------------------------------------------------
+ -                                                                             -
+ -                      DBCSR MESSAGE PASSING PERFORMANCE                      -
+ -                                                                             -
+ -------------------------------------------------------------------------------
+ ROUTINE             CALLS      AVE VOLUME [Bytes]
+ MP_Bcast                4                     12.
+ MP_Allreduce         1948                      8.
+ MP_Alltoall          6160                   2088.
+ MP_ISend             6158                   1406.
+ MP_IRecv             5390                     58.
+ -------------------------------------------------------------------------------
+
+ -------------------------------------------------------------------------------
+ -                                                                             -
+ -                                GRID STATISTICS                              -
+ -                                                                             -
+ -------------------------------------------------------------------------------
+ LP    KERNEL             BACKEND                              COUNT     PERCENT
+ 6     collocate ortho    CPU                                  92254      50.13%
+ 6     integrate ortho    CPU                                  91776      49.87%
+ 0     collocate general  CPU                                      2       0.00%
+ -------------------------------------------------------------------------------
+ -------------------------------------------------------------------------------
+ -                                                                             -
+ -                             FFT TIMING REPORT                               -
+ -                                                                             -
+ -------------------------------------------------------------------------------
+ ROUTINE                          CALLS           SELF TIME          TOTAL TIME
+                                          AVERAGE   MAXIMUM   AVERAGE   MAXIMUM
+ library                          13474     0.000     0.000     1.346     1.365
+ 2d_local                          6729     0.009     0.009     0.993     1.011
+ 2d_l_bw_o_72_72_9                 2496     0.604     0.618     0.604     0.618
+ 1d_local                          6729     0.007     0.008     0.344     0.354
+ 2d_l_fw_o_72_72_9                 1923     0.332     0.333     0.332     0.333
+ 1d_l_bw_o_72_648                  2496     0.178     0.185     0.178     0.185
+ 1d_l_fw_o_72_648                  1923     0.145     0.150     0.145     0.150
+ 2d_l_bw_o_40_40_5                  384     0.025     0.029     0.025     0.029
+ 2d_l_fw_o_40_40_5                  386     0.013     0.013     0.013     0.013
+ register_2d_local                    8     0.000     0.000     0.008     0.008
+ 1d_l_fw_o_40_203                   386     0.001     0.005     0.001     0.005
+ 1d_l_bw_o_40_203                   384     0.001     0.005     0.001     0.005
+ 2d_l_bw_o_24_24_3                  384     0.004     0.005     0.004     0.005
+ 2d_l_fw_o_24_24_3                  386     0.003     0.003     0.003     0.003
+ register_2d_l_fw_o_24_24_3           1     0.002     0.002     0.002     0.002
+ 2d_l_bw_o_15_15_2                  384     0.002     0.002     0.002     0.002
+ 1d_l_bw_o_24_75                    384     0.000     0.002     0.000     0.002
+ register_2d_l_bw_o_24_24_3           1     0.002     0.002     0.002     0.002
+ 1d_l_fw_o_24_75                    386     0.000     0.002     0.000     0.002
+ register_2d_l_fw_o_40_40_5           1     0.001     0.002     0.001     0.002
+ register_2d_l_fw_o_72_72_9           1     0.001     0.001     0.001     0.001
+ 2d_l_fw_o_15_15_2                  386     0.001     0.001     0.001     0.001
+ register_2d_l_bw_o_40_40_5           1     0.001     0.001     0.001     0.001
+ 1d_l_bw_o_15_29                    384     0.000     0.001     0.000     0.001
+ 1d_l_fw_o_15_29                    386     0.000     0.001     0.000     0.001
+ register_1d_local                    8     0.000     0.000     0.001     0.001
+ register_2d_l_bw_o_72_72_9           1     0.001     0.001     0.001     0.001
+ register_1d_l_fw_o_24_75             1     0.000     0.000     0.000     0.000
+ register_1d_l_bw_o_24_75             1     0.000     0.000     0.000     0.000
+ register_1d_l_fw_o_40_203            1     0.000     0.000     0.000     0.000
+ register_1d_l_bw_o_40_203            1     0.000     0.000     0.000     0.000
+ register_1d_l_fw_o_72_648            1     0.000     0.000     0.000     0.000
+ register_1d_l_bw_o_72_648            1     0.000     0.000     0.000     0.000
+ register_2d_l_fw_o_15_15_2           1     0.000     0.000     0.000     0.000
+ register_2d_l_bw_o_15_15_2           1     0.000     0.000     0.000     0.000
+ register_1d_l_fw_o_15_29             1     0.000     0.000     0.000     0.000
+ register_1d_l_bw_o_15_29             1     0.000     0.000     0.000     0.000
+ -------------------------------------------------------------------------------
+
+ -------------------------------------------------------------------------------
+ -                                                                             -
+ -                          OFFLOAD MEMPOOL STATISTICS                         -
+ -                                                                             -
+ -------------------------------------------------------------------------------
+ Memory consumption                Number of allocations  Used [MiB]  Size [MiB]
+ Host                                                  6           3           3
+ -------------------------------------------------------------------------------
+
+ MEMORY| Estimated peak process memory [MiB]                                 321
+
+ -------------------------------------------------------------------------------
+ -                                                                             -
+ -                         MESSAGE PASSING PERFORMANCE                         -
+ -                                                                             -
+ -------------------------------------------------------------------------------
+
+ ROUTINE             CALLS      AVE VOLUME [Bytes]
+ MP_Group                4
+ MP_Bcast              600                  13948.
+ MP_Allreduce         4310                     38.
+ MP_Sync               388
+ MP_Alltoall          7892                1738576.
+ MP_SendRecv         11199                 111355.
+ MP_ISendRecv        10752                 113668.
+ MP_Wait             10752
+ MP_comm_split         384
+ -------------------------------------------------------------------------------
+
+
+ -------------------------------------------------------------------------------
+ -                                                                             -
+ -                           R E F E R E N C E S                               -
+ -                                                                             -
+ -------------------------------------------------------------------------------
+ 
+ CP2K version 2026.2 (Development Version), the CP2K developers group (2026).
+ CP2K is freely available from https://www.cp2k.org/ .
+ 
+ M. Iannuzzi, J. Wilhelm, F. Stein, A. Bussy, H. Elgabarty, D. Golze, A. Hehn, 
+ M. Graml, S. Marek, B. Sertcan Gökmen, C. Schran, H. Forbert, R. Z. 
+ Khaliullin, A. Kozhevnikov, M. Taillefumier, R. Meli, V. V. Rybkin, M. Brehm, 
+ R. Schade, O. Schütt, J. V. Pototschnig, H. Mirhosseini, A. Knüpfer, D. Marx, 
+ M. Krack, J. Hutter, T. D. Kühne.
+ J. Phys. Chem. B 130, 1237-1310 (2026).
+ The CP2K Program Package Made Simple.
+ https://doi.org/10.1021/acs.jpcb.5c05851
+
+ T. D. Kühne, M. Iannuzzi, M. Del Ben, V. V. Rybkin, P. Seewald, F. Stein, T. 
+ Laino, R. Z. Khaliullin, O. Schütt, F. Schiffmann, D. Golze, J. Wilhelm, S. 
+ Chulkov, M. H. Bani-Hashemian, V. Weber, U. Borstnik, M. Taillefumier, A. S. 
+ Jakobovits, A. Lazzaro, H. Pabst, T. Müller, R. Schade, M. Guidon, S. 
+ Andermatt, N. Holmberg, G. K. Schenter, A. Hehn, A. Bussy, F. Belleflamme, G. 
+ Tabacchi, A. Glöß, M. Lass, I. Bethune, C. J. Mundy, C. Plessl, M. Watkins, 
+ J. VandeVondele, M. Krack, J. Hutter.
+ J. Chem. Phys. 152, 194103 (2020).
+ CP2K: An electronic structure and molecular dynamics software package - 
+ Quickstep: Efficient and accurate electronic structure calculations.
+ https://doi.org/10.1063/5.0007045
+
+ O. Schuett, P. Messmer, J. Hutter, J. VandeVondele.
+ Electronic Structure Calculations on Graphics Processing Units, 173-190 (2016).
+ GPU-Accelerated Sparse Matrix-Matrix Multiplication for Linear Scaling Density 
+ Functional Theory.
+ https://doi.org/10.1002/9781118670712.ch8
+
+ U. Borstnik, J. VandeVondele, V. Weber, J. Hutter.
+ Parallel Comput. 40, 47-58 (2014).
+ Sparse matrix multiplication: The distributed block-compressed sparse row 
+ library.
+ https://doi.org/10.1016/j.parco.2014.03.012
+
+ J. VandeVondele, J. Hutter.
+ J. Chem. Phys. 127, 114105 (2007).
+ Gaussian basis sets for accurate calculations on molecular systems in gas and 
+ condensed phases.
+ https://doi.org/10.1063/1.2770708
+
+ J. VandeVondele, M. Krack, F. Mohamed, M. Parrinello, T. Chassaing, J. Hutter.
+ Comput. Phys. Commun. 167, 103-128 (2005).
+ QUICKSTEP: Fast and accurate density functional calculations using a mixed 
+ Gaussian and plane waves approach.
+ https://doi.org/10.1016/j.cpc.2004.12.014
+
+ M. Krack.
+ Theor. Chem. Acc. 114, 145-152 (2005).
+ Pseudopotentials for H to Kr optimized for gradient-corrected 
+ exchange-correlation functionals.
+ https://doi.org/10.1007/s00214-005-0655-y
+
+ C. Hartwigsen, S. Goedecker, J. Hutter.
+ Phys. Rev. B 58, 3641-3662 (1998).
+ Relativistic separable dual-space Gaussian pseudopotentials from H to Rn.
+ https://doi.org/10.1103/PhysRevB.58.3641
+
+ G. Lippert, J. Hutter, M. Parrinello.
+ Mol. Phys. 92, 477-487 (1997).
+ A hybrid Gaussian and plane wave density functional scheme.
+ https://doi.org/10.1080/002689797170220
+
+ S. Goedecker, M. Teter, J. Hutter.
+ Phys. Rev. B 54, 1703-1710 (1996).
+ Separable dual-space Gaussian pseudopotentials.
+ https://doi.org/10.1103/PhysRevB.54.1703
+
+ J. P. Perdew, K. Burke, M. Ernzerhof.
+ Phys. Rev. Lett. 77, 3865-3868 (1996).
+ Generalized gradient approximation made simple.
+ https://doi.org/10.1103/PhysRevLett.77.3865
+
+ N. D. Mermin.
+ Phys. Rev. 137, A1441-A1443 (1965).
+ Thermal Properties of the Inhomogeneous Electron Gas.
+ https://doi.org/10.1103/PhysRev.137.A1441
+
+ C. G. Broyden.
+ Math. Comput. 19, 577-593 (1965).
+ A class of methods for solving nonlinear simultaneous equations.
+ https://doi.org/10.1090/S0025-5718-1965-0198670-6
+
+
+ -------------------------------------------------------------------------------
+ -                                                                             -
+ -                                T I M I N G                                  -
+ -                                                                             -
+ -------------------------------------------------------------------------------
+ SUBROUTINE                       CALLS  ASD         SELF TIME        TOTAL TIME
+                                MAXIMUM       AVERAGE  MAXIMUM  AVERAGE  MAXIMUM
+ CP2K                                 1  1.0    0.006    0.018   13.788   13.788
+ qs_energies                          1  2.0    0.000    0.000   13.735   13.735
+ scf_env_do_scf                       1  3.0    0.000    0.000   13.681   13.682
+ scf_env_do_scf_inner_loop          192  4.0    0.005    0.012   13.681   13.682
+ qs_ks_update_qs_env                192  5.0    0.001    0.002    7.943    7.958
+ rebuild_ks_matrix                  192  6.0    0.000    0.000    7.930    7.944
+ qs_ks_build_kohn_sham_matrix       192  7.0    0.024    0.026    7.929    7.944
+ qs_vxc_create                      192  8.0    0.002    0.003    5.503    5.515
+ xc_vxc_pw_create                   192  9.0    0.110    0.120    5.500    5.513
+ fft_wrap_pw1pw2                   6729  9.8    0.037    0.038    4.874    5.038
+ fft_wrap_pw1pw2_100               4419 10.9    0.188    0.200    4.541    4.710
+ fft3d_ps                          6729 11.8    1.997    2.081    4.203    4.375
+ xc_rho_set_and_dset_create         192 10.0    0.255    0.272    3.637    3.720
+ qs_rho_update_rho_low              193  5.0    0.001    0.001    3.214    3.216
+ calculate_rho_elec                 386  6.0    0.071    0.072    3.212    3.215
+ xc_functional_eval                 192 11.0    0.002    0.002    2.128    2.197
+ pbe_lsd_eval                       192 12.0    2.127    2.195    2.127    2.195
+ density_rs2pw                      386  7.0    0.010    0.013    2.009    2.157
+ sum_up_and_integrate               192  8.0    0.005    0.006    2.030    2.045
+ integrate_v_rspace                 384  9.0    0.006    0.007    1.996    2.008
+ mp_alltoall_z22v                  6729 13.8    1.710    1.882    1.710    1.882
+ xc_pw_divergence                   384 10.0    0.114    0.117    1.670    1.802
+ gspace_mixing                      191  5.0    0.112    0.115    1.589    1.590
+ potential_pw2rs                    384 10.0    0.010    0.010    1.407    1.435
+ grid_collocate_task_list           386  7.0    1.097    1.196    1.097    1.196
+ x_to_yz                           3648 13.0    0.217    0.225    1.152    1.188
+ yz_to_x                           3081 12.5    0.235    0.257    1.011    1.142
+ broyden_mixing                     191  6.0    1.021    1.027    1.033    1.035
+ transfer_rs2pw                    1545  8.0    0.011    0.015    0.851    1.022
+ qs_scf_new_mos                     192  5.0    0.002    0.003    0.898    0.914
+ transfer_rs2pw_100                 387  9.0    0.241    0.281    0.648    0.835
+ transfer_pw2rs                    1536 11.0    0.005    0.005    0.814    0.817
+ mp_sendrecv_dv                   10815 10.0    0.534    0.689    0.534    0.689
+ transfer_pw2rs_100                 384 12.0    0.305    0.316    0.603    0.642
+ grid_integrate_task_list           384 10.0    0.506    0.605    0.506    0.605
+ eigensolver                        384  6.0    0.010    0.011    0.532    0.534
+ mp_waitall_1                     26152 12.6    0.423    0.444    0.423    0.444
+ cp_fm_syevd                        384  7.0    0.001    0.001    0.414    0.415
+ cp_fm_redistribute_end             384  8.0    0.181    0.320    0.185    0.326
+ calculate_dm_sparse                384  6.0    0.002    0.002    0.316    0.317
+ cp_dbcsr_plus_fm_fm_t              384  7.0    0.004    0.004    0.312    0.314
+ -------------------------------------------------------------------------------
+
+ The number of warnings for this run is : 1
+ 
+ -------------------------------------------------------------------------------
+  **** **** ******  **  PROGRAM ENDED AT                 2026-12-03 00:57:52.348
+ ***** ** ***  *** **   PROGRAM RAN ON                                 n2lcn0122
+ **    ****   ******    PROGRAM RAN BY                                  eprop2d1
+ ***** **    ** ** **   PROGRAM PROCESS ID                               1497036
+  **** **  *******  **  PROGRAM STOPPED IN /scratch/hpc-prf-metdyn/eprop2d1_Jan/
+                                           54_Claude/cp2k_magnetic_scf/0280_piec
+                                           e5_benchmark/rep/p5nr/Fe2_d2.5_a0.1/r
+                                           4

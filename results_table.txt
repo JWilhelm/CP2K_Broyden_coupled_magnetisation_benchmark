@@ -1,0 +1,73 @@
+fe/Fe2_d2.0_a0.1                 master NC     0 0.000000000 None  PR C     51 -246.863896149 6.4082266792  dE_meV 
+fe/Fe2_d2.0_a0.2                 master NC     0 0.000000000 None  PR C     54 -246.863793773 6.4080470616  dE_meV 
+fe/Fe2_d2.2_a0.1                 master NC     0 0.000000000 None  PR C    195 -246.855845694 7.051335119  dE_meV 
+fe/Fe2_d2.2_a0.2                 master NC     0 0.000000000 None  PR C     70 -246.855849007 7.0510758888  dE_meV 
+fe/Fe2_d2.5_a0.1                 master NC     0 0.000000000 None  PR C    184 -246.840146919 8.0710573485  dE_meV 
+fe/Fe2_d2.5_a0.2                 master NC     0 0.000000000 None  PR C     60 -246.840136060 8.0710088763  dE_meV 
+fe/Fe_bcc_k2_a0.1                master NC     0 0.000000000 None  PR C     37 -247.184111439 4.1986309162  dE_meV 
+fe/Fe_bcc_k2_a0.2                master NC     0 0.000000000 None  PR C     26 -247.184066200 4.1986324752  dE_meV 
+fe/Fe_bcc_k3_a0.1                master NC     0 0.000000000 None  PR C     69 -247.150463680 4.6406664084  dE_meV 
+fe/Fe_bcc_k3_a0.2                master C    185 -247.150485103 4.640719629  PR C    108 -247.150491558 4.6406805352  dE_meV -0.176
+fe/Fe_bcc_k4_a0.1                master C    156 -247.144784588 4.5267384365  PR C     50 -247.144781835 4.526715818  dE_meV 0.075
+fe/Fe_bcc_k4_a0.2                master C     93 -247.144783704 4.5267198241  PR C     42 -247.144784890 4.5267233467  dE_meV -0.032
+real/fm/CoFe2O4_FiM              master NC     0 -911.997670051 13.5072535946  PR C    120 -912.138009067 21.6638908232  dE_meV 
+real/fm/CoO_AFM2                 master C     76 -322.703952059 0.0001505983  PR C     43 -322.753277987 6.0162288081  dE_meV -1342.227
+real/fm/Co_hcp_FM                master C     17 -290.717176695 3.8241e-06  PR C     22 -290.717176708 4.3022e-06  dE_meV -0.000
+real/fm/Cr_bcc_AFM               master C     17 -174.563009707 2.1581e-06  PR C     15 -174.562993927 0.0003789427  dE_meV 0.429
+real/fm/Fe2O3_AFM                master NC     0 0.000000000 None  PR C    112 -1771.675572767 49.2734575983  dE_meV 
+real/fm/Fe3O4_FiM                master NC     0 -868.231506857 14.1597241691  PR C     41 -868.455570600 28.0329855959  dE_meV 
+real/fm/FeO_AFM2                 master NC     0 0.000000000 None  PR C     25 -279.245666721 8.0169903466  dE_meV 
+real/fm/Fe_bcc_FM                master C     14 -123.567704242 5.11e-07  PR C     15 -123.567701339 7.769e-07  dE_meV 0.079
+real/fm/KCuF3_AAFM               master C    224 -595.784072591 4.1768885145  PR C     21 -595.784072641 4.1768886372  dE_meV -0.001
+real/fm/MnO_AFM2                 master C     21 -239.145855436 9.6846910035  PR C     20 -239.145806425 9.6846955496  dE_meV 1.334
+real/fm/NaOsO3_GAFM              master C     17 -375.286609790 5e-10  PR C     20 -375.286609716 4.824e-07  dE_meV 0.002
+real/fm/NiO_AFM2                 master C     50 -371.588191196 1.5352e-06  PR C    101 -371.594789683 1.6547472113  dE_meV -179.554
+real/fm/Ni_fcc_FM                master C     15 -169.795331528 3.797e-06  PR C     18 -169.795331309 6.5156e-06  dE_meV 0.006
+real/fm/Sr2FeMoO6_FiM            master C     28 -349.092776705 5.2279385741  PR C     22 -349.092777550 5.2279386028  dE_meV -0.023
+real/off/CoFe2O4_FiM             master C     46 -911.839025095 0.0  PR C     77 -911.839025229 2.6524e-06  dE_meV -0.004
+real/off/CoO_AFM2                master C     13 -322.703948204 0.0  PR C     13 -322.703948204 1e-10  dE_meV 0.000
+real/off/Co_hcp_FM               master C     12 -290.717175885 0.0  PR C     12 -290.717175884 0.0  dE_meV 0.000
+real/off/Cr_bcc_AFM              master C     10 -174.563026957 0.0  PR C     10 -174.563026957 0.0  dE_meV 0.000
+real/off/Fe2O3_AFM               master C     41 -1771.461096875 0.0  PR C     42 -1771.461096722 5e-10  dE_meV 0.004
+real/off/Fe3O4_FiM               master C     23 -868.099662248 0.0  PR C     23 -868.099662267 9e-10  dE_meV -0.001
+real/off/FeO_AFM2                master C     13 -279.118259760 0.0  PR C     13 -279.118259759 1.15e-08  dE_meV 0.000
+real/off/Fe_bcc_FM               master C      8 -123.567704627 0.0  PR C      8 -123.567704627 0.0  dE_meV -0.000
+real/off/KCuF3_AAFM              master C     21 -595.713167995 0.0  PR C     22 -595.713168174 5.0734e-06  dE_meV -0.005
+real/off/MnO_AFM2                master C     16 -238.962391831 0.0  PR C     16 -238.962391831 6e-09  dE_meV -0.000
+real/off/NaOsO3_GAFM             master C     17 -375.286609816 0.0  PR C     17 -375.286609815 0.0  dE_meV 0.000
+real/off/NiO_AFM2                master C     12 -371.588178885 0.0  PR C     12 -371.588178885 0.0  dE_meV 0.000
+real/off/Ni_fcc_FM               master C      9 -169.795312312 0.0  PR C      9 -169.795312312 0.0  dE_meV 0.000
+real/off/Sr2FeMoO6_FiM           master C     20 -349.056351470 0.0  PR C     20 -349.056351470 0.0  dE_meV -0.000
+real/one/Ac_fcc_FM               master C     11 -29.626766258 1.2e-09  PR C     15 -29.626766106 2.54e-08  dE_meV 0.004
+real/one/Ce_fcc_FM               master NC     0 0.000000000 None  PR NC     0 0.000000000 None  dE_meV 
+real/one/CoF2_AFM                master C     28 -387.545687109 5.7586527398  PR C     23 -387.545687008 5.7586527694  dE_meV 0.003
+real/one/CoO_AFM2                master NC     0 0.000000000 None  PR C     42 -322.465731732 5.3875164032  dE_meV 
+real/one/Er_hcp_FM               master NC     0 0.000000000 None  PR C     71 -366.832062451 7.2287584551  dE_meV 
+real/one/EuO_FM                  master C     39 -108.874198045 7.2026447119  PR C     21 -108.874197599 7.2026447027  dE_meV 0.012
+real/one/Eu_bcc_FM               master C     19 -92.776789016 7.2672558373  PR C     19 -92.776790214 7.2672558431  dE_meV -0.033
+real/one/FeF2_AFM                master C     38 -343.882718703 7.7272345032  PR C     21 -343.882719045 7.7272345228  dE_meV -0.009
+real/one/FeO_AFM2                master NC     0 0.000000000 None  PR C     26 -278.780301138 7.5410689543  dE_meV 
+real/one/Fm_fcc_FM               master NC     0 0.000000000 None  PR C    170 -147.589572222 2.2349819685  dE_meV 
+real/one/GdN_FM                  master C     16 -117.945934656 7.3190955661  PR C     19 -117.945934761 7.3190956358  dE_meV -0.003
+real/one/Gd_hcp_FM               master C     20 -215.873843957 15.4158709319  PR C     20 -215.873829786 15.415871347  dE_meV 0.386
+real/one/La_dhcp_FM              master C     13 -126.498214047 0.0  PR C     13 -126.498214047 0.0  dE_meV 0.000
+real/one/Lr_fcc_FM               master C     12 -205.771439969 5e-10  PR C     17 -205.771439987 3.38e-08  dE_meV -0.000
+real/one/Lu_hcp_FM               master C     13 -523.905896028 0.0  PR C     13 -523.905896028 0.0  dE_meV -0.000
+real/one/Md_fcc_FM               master C    185 -161.208293474 1.0497862698  PR C    188 -161.159307778 0.8900743488  dE_meV 1332.969
+real/one/MnF2_AFM                master C     18 -303.987712293 9.7635723134  PR C     17 -303.987712465 9.7635722833  dE_meV -0.005
+real/one/MnO2_AFM                master C     20 -270.835253191 6.7174516795  PR C     21 -270.835251876 6.7174515123  dE_meV 0.036
+real/one/MnO_AFM2                master C     20 -238.915533521 9.4654005937  PR C     17 -238.915532765 9.4654005912  dE_meV 0.021
+real/one/MnPS3_2D_Neel           master C     29 -281.394308134 9.7561607218  PR C     27 -281.394311389 9.7561608026  dE_meV -0.089
+real/one/NiF2_AFM                master C     27 -436.141326703 3.8145024129  PR C     20 -436.141326356 3.8145024  dE_meV 0.009
+real/one/No_fcc_FM               master C     12 -178.526076859 0.0  PR C     12 -178.526076859 0.0  dE_meV 0.000
+real/one/Pa_bct_FM               master C     24 -42.841945790 7.04e-08  PR C     28 -42.841945645 3.102e-07  dE_meV 0.004
+real/one/Th_fcc_FM               master C     13 -35.767651346 0.0  PR C     13 -35.767651346 0.0  dE_meV -0.000
+real/one/Tm_hcp_FM               master NC     0 0.000000000 None  PR C     71 -414.651000601 3.5632426912  dE_meV 
+fe n 12 master conv 3 PR conv 12
+fe both 3 median ratio PR/master 0.452 worst (0.5837837837837838, 'fe/Fe_bcc_k3_a0.2') slower 0 faster 3
+fe max |dE| meV (0.1756434186545595, 'fe/Fe_bcc_k3_a0.2')
+fe different (>0.1 meV or |dspin|>0.01): ['fe/Fe_bcc_k3_a0.2']
+real n 53 master conv 43 PR conv 52
+real both 43 median ratio PR/master 1.0 worst (2.02, 'real/fm/NiO_AFM2') slower 14 faster 12
+real max |dE| meV (1342.2268486742869, 'real/fm/CoO_AFM2')
+real different (>0.1 meV or |dspin|>0.01): ['real/fm/CoO_AFM2', 'real/fm/Cr_bcc_AFM', 'real/fm/MnO_AFM2', 'real/fm/NiO_AFM2', 'real/one/Gd_hcp_FM', 'real/one/Md_fcc_FM']
