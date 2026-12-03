@@ -2,7 +2,7 @@
 
 ## Table of all test cases
 
-65 runs: the Fe set (12) and the magnetic crystal set (53: 14 crystals with start moments, the same 14 without, 25 DFT+U systems). Each run once with the current CP2K master 0fa5e2d5b4 and once with this PR (cp2k/cp2k#6754), identical inputs. "not converged in N steps": the SCF stopped at `MAX_SCF` = N. Last column: total energy with the PR minus total energy with the current CP2K master, where both converge. 105 further runs (59 smeared solids, 4 Fe cases at low smearing, 41 Heusler and half-Heusler compounds) are being repeated with the PR and will be added here.
+65 runs: the Fe set (12) and the magnetic crystal set (53: 14 crystals with start moments, the same 14 without, 25 DFT+U systems). Each run once with the current CP2K master 0fa5e2d5b4 and once with this PR (cp2k/cp2k#6754), identical inputs. "not converged in N steps": the SCF stopped at `MAX_SCF` = N. Last column: total energy with the PR minus total energy with the current CP2K master, where both converge. 104 further runs (59 smeared solids, 4 Fe cases at low smearing, 41 Heusler and half-Heusler compounds) are being repeated with the PR and will be added here.
 
 | test set | system | input folder | setting | current CP2K master 0fa5e2d5b4 | this PR | energy PR − master (meV) |
 |---|---|---|---|---|---|---|
